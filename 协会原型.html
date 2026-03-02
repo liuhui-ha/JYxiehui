@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>南京市建邺区青年企业家联合会</title>
+    <!-- Feather Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/feather-icon/4.29.0/feather.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+        body {
+            background: #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .phone-mock {
+            width: 375px;
+            background-color: #f8fafc;
+            border-radius: 44px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0,20,40,0.3);
+            border: 8px solid #1e2b3a;
+            height: 730px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .status-bar {
+            background: #ffffff;
+            padding: 12px 20px 6px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+            color: #1e2b3a;
+            border-bottom: 1px solid #eef2f6;
+        }
+        .nav-bar {
+            background: #ffffff;
+            padding: 8px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e9edf2;
+            min-height: 56px;
+        }
+        .nav-title {
+            font-weight: 600;
+            font-size: 18px;
+            color: #0b2a41;
+            letter-spacing: 0.3px;
+        }
+        .nav-icons {
+            display: flex;
+            gap: 20px;
+            color: #2c4b6c;
+            cursor: pointer;
+        }
+        .nav-icons i {
+            width: 22px;
+            height: 22px;
+        }
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 16px;
+            background: #f1f5f9;
+            scroll-behavior: smooth;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        /* 登录浮层 */
+        .login-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0 28px;
+            transition: all 0.2s;
+        }
+        .login-overlay.hidden {
+            display: none;
+        }
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            border-radius: 48px;
+            padding: 40px 28px;
+            box-shadow: 0 30px 50px -20px #1e3a5f40;
+            border: 1px solid #dee9f2;
+            text-align: center;
+        }
+        .login-logo {
+            width: 90px;
+            height: 90px;
+            background: #103450;
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            box-shadow: 0 15px 25px -8px #10345080;
+        }
+        .login-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0b2f4a;
+            margin-bottom: 12px;
+        }
+        .login-sub {
+            color: #5b738b;
+            font-size: 15px;
+            margin-bottom: 40px;
+        }
+        .phone-login-btn {
+            background: #1e4a6f;
+            color: white;
+            width: 100%;
+            padding: 18px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 15px 25px -8px #1e4a6f;
+            transition: 0.15s;
+            margin-bottom: 20px;
+        }
+        .phone-login-btn i {
+            width: 22px;
+            height: 22px;
+        }
+        .login-footer {
+            color: #8699ae;
+            font-size: 13px;
+            border-top: 1px dashed #cbd6e4;
+            padding-top: 24px;
+        }
+
+        .tab-bar {
+            background: #ffffff;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 8px 0 12px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 12px;
+            color: #64748b;
+            box-shadow: 0 -2px 8px rgba(0,0,0,0.02);
+        }
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: 0.15s;
+            font-weight: 500;
+        }
+        .tab-item i {
+            width: 22px;
+            height: 22px;
+            stroke-width: 1.8;
+        }
+        .tab-item.active {
+            color: #1e4a6f;
+        }
+        .tab-item.active i {
+            stroke: #1e4a6f;
+        }
+
+        /* 首页样式 */
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #0f2b40;
+            position: relative;
+            padding-left: 12px;
+        }
+        .section-title::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 4px;
+            bottom: 4px;
+            width: 4px;
+            background: #1e4a6f;
+            border-radius: 4px;
+        }
+        
+        /* 协会介绍卡片 */
+        .intro-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 28px;
+            border: 1px solid #e9ecf0;
+            box-shadow: 0 8px 20px -8px rgba(0,30,50,0.08);
+        }
+        .intro-title {
+            font-weight: 700;
+            font-size: 20px;
+            color: #0b2f4a;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+        .intro-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #2d4b68;
+            text-align: justify;
+        }
+
+        /* 荣誉资质轮播 */
+        .honor-section {
+            margin-bottom: 28px;
+        }
+        .swiper-container {
+            width: 100%;
+            overflow: hidden;
+            border-radius: 24px;
+            background: transparent;
+            padding: 4px 0;
+        }
+        .swiper-wrapper {
+            display: flex;
+            animation: scroll 20s linear infinite;
+            gap: 16px;
+            width: fit-content;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-280px * 4 - 16px * 4)); } /* 4张图片滚动 */
+        }
+        .honor-card {
+            width: 260px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px 16px;
+            text-align: center;
+            border: 1px solid #e9ecf0;
+            box-shadow: 0 10px 20px -8px rgba(0,30,50,0.12);
+            flex-shrink: 0;
+        }
+        .honor-image {
+            width: 100%;
+            aspect-ratio: 1/1.2;
+            background: linear-gradient(145deg, #d9e6f5, #c0d4e8);
+            border-radius: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #1e4a6f;
+            margin-bottom: 16px;
+            border: 1px solid #b7cfec;
+        }
+        .honor-image i {
+            width: 48px;
+            height: 48px;
+            margin-bottom: 10px;
+            stroke-width: 1.5;
+        }
+        .honor-image span {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0f2e45;
+        }
+        .honor-label {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1e4a6f;
+            margin-bottom: 4px;
+        }
+        .honor-issuer {
+            font-size: 14px;
+            color: #6c859e;
+        }
+
+        /* 通知公告 */
+        .notice-section {
+            margin-top: 8px;
+        }
+        .notice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .more-link {
+            color: #1e4a6f;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+        .notice-item {
+            background: white;
+            padding: 18px 20px;
+            border-radius: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #eef2f6;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .notice-item:active {
+            background: #f5f9ff;
+        }
+        .notice-title {
+            font-weight: 500;
+            color: #1e2e3d;
+            font-size: 15px;
+        }
+        .notice-date {
+            color: #7c8b9c;
+            font-size: 13px;
+            white-space: nowrap;
+            margin-left: 12px;
+        }
+
+        /* 通讯录组件 */
+        .search-bar {
+            background: white;
+            padding: 14px 18px;
+            border-radius: 30px;
+            margin: 6px 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #7c8b9c;
+            border: 1px solid #dde3e9;
+            cursor: pointer;
+        }
+        .type-tabs {
+            display: flex;
+            gap: 24px;
+            margin: 0 0 18px 0;
+            border-bottom: 1px solid #dfe6ed;
+            padding-bottom: 10px;
+        }
+        .type-tab {
+            font-size: 16px;
+            font-weight: 500;
+            color: #5f6d7e;
+            padding-bottom: 10px;
+            margin-bottom: -10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .type-tab.active {
+            color: #1e4a6f;
+            border-bottom: 3px solid #1e4a6f;
+        }
+        .contact-card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border: 1px solid #e9ecf0;
+            cursor: pointer;
+        }
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #dae6f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e3e5c;
+            font-weight: 600;
+            font-size: 22px;
+        }
+        .info h4 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #0b2a41;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .badge {
+            background: #ecf3fa;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-size: 11px;
+            color: #1e4f73;
+        }
+        .info p {
+            font-size: 14px;
+            color: #4c6072;
+        }
+        .action-icon i {
+            width: 24px;
+            height: 24px;
+            color: #2b5d87;
+        }
+
+        /* 青小助 AI界面 */
+        .ai-container {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .chat-history {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 4px 20px;
+        }
+        .message-row {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        .message-row.ai {
+            justify-content: flex-start;
+        }
+        .message-row.user {
+            justify-content: flex-end;
+        }
+        .message-bubble {
+            max-width: 260px;
+            padding: 14px 18px;
+            border-radius: 20px;
+            font-size: 15px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+        .message-row.ai .message-bubble {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-bottom-left-radius: 4px;
+            margin-left: 12px;
+        }
+        .message-row.user .message-bubble {
+            background: #1e4a6f;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        .ai-avatar-small {
+            width: 36px;
+            height: 36px;
+            background: #1e4a6f;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .input-area {
+            background: white;
+            border-radius: 30px;
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #dde3e9;
+            margin-top: 16px;
+        }
+        .input-area input {
+            border: none;
+            flex: 1;
+            font-size: 15px;
+            outline: none;
+            background: transparent;
+        }
+        .quick-reply-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 16px 0 8px;
+        }
+        .quick-reply-item {
+            background: #ecf3fa;
+            padding: 10px 18px;
+            border-radius: 40px;
+            color: #1e4a6f;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            border: 1px solid #cddeee;
+        }
+
+        /* 消息提醒 */
+        .remind-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .remind-card {
+            background: white;
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f6;
+        }
+        .remind-icon {
+            background: #e9f0f8;
+            width: 48px;
+            height: 48px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e4a6f;
+        }
+        .remind-content {
+            flex: 1;
+        }
+        .remind-title {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+        .remind-desc {
+            color: #4c6072;
+            font-size: 14px;
+            margin-bottom: 4px;
+        }
+        .remind-time {
+            color: #8f9fb2;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* 详情页样式 */
+        .detail-header {
+            background: white;
+            padding: 28px 20px 24px;
+            text-align: center;
+            border-radius: 0 0 36px 36px;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+        .big-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #cbddec;
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #123753;
+            border: 3px solid white;
+            box-shadow: 0 8px 16px rgba(0,30,60,0.12);
+        }
+        .detail-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0b2a41;
+            margin-bottom: 4px;
+        }
+        .detail-role {
+            color: #1e4a6f;
+            font-size: 16px;
+            font-weight: 500;
+            background: #ecf3fa;
+            display: inline-block;
+            padding: 4px 16px;
+            border-radius: 40px;
+        }
+        
+        .detail-section {
+            background: white;
+            border-radius: 24px;
+            padding: 8px 0;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f6;
+        }
+        .detail-row {
+            display: flex;
+            padding: 14px 20px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            width: 95px;
+            color: #62748a;
+            font-size: 15px;
+        }
+        .detail-value {
+            flex: 1;
+            color: #1f3345;
+            font-size: 15px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .detail-value i {
+            width: 18px;
+            height: 18px;
+            color: #1e4a6f;
+        }
+        .phone-number {
+            color: #1e4a6f;
+            font-weight: 600;
+        }
+        .company-intro {
+            background: white;
+            border-radius: 24px;
+            padding: 20px;
+            margin-top: 12px;
+            border: 1px solid #eef2f6;
+        }
+        .company-intro-title {
+            font-weight: 600;
+            color: #0b2a41;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .company-intro-text {
+            color: #4c6072;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* 公告详情页 */
+        .notice-detail-page {
+            background: white;
+            border-radius: 28px;
+            padding: 28px;
+        }
+        .notice-detail-title {
+            font-size: 22px;
+            font-weight: 600;
+            color: #0b2f4a;
+            margin-bottom: 12px;
+        }
+        .notice-detail-meta {
+            color: #7c8b9c;
+            font-size: 14px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eef2f6;
+            margin-bottom: 20px;
+        }
+        .notice-detail-content {
+            color: #2d4b68;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        /* 更多公告页 */
+        .more-notices-page {
+            background: white;
+            border-radius: 28px;
+            padding: 20px;
+        }
+        .back-link {
+            font-size: 26px;
+            cursor: pointer;
+            color: #2c4b6c;
+            width: 30px;
+        }
+    </style>
+</head>
+<body>
+<div class="phone-mock" id="phoneMock">
+    <div class="status-bar"><span>9:41</span><span>📶 🔋 100%</span></div>
+    <div class="nav-bar" id="navBar">
+        <span class="back-link" id="backBtn" style="visibility: hidden;">←</span>
+        <span class="nav-title" id="pageTitle">南京市建邺区青年企业家联合会</span>
+        <span class="nav-icons" id="rightIcons"><i data-feather="bell" width="22" height="22" id="bellIcon"></i></span>
+    </div>
+
+    <div class="content" id="contentArea">
+        <!-- 首页 - 全新布局：介绍 → 荣誉轮播 → 公告 -->
+        <div id="homePage" class="page active">
+            <!-- 协会介绍（无图片） -->
+            <div class="intro-card">
+                <div class="intro-title">南京市建邺区青年企业家联合会</div>
+                <div class="intro-text">
+                    南京市建邺区青年企业家联合会成立于2008年，是在建邺区工商联指导下，由全区优秀青年企业家组成的综合性商会。现有会员企业600余家，涵盖智能制造、数字经济、文化创意、现代服务等二十多个行业领域。联合会以“传承、创新、合作、共赢”为宗旨，搭建政企沟通桥梁，助力青年企业家成长，是建邺区最具活力的商协会组织之一。2026年，联合会将重点推进“青蓝工程”和“数字经济赋能计划”，为会员企业提供更多发展机遇。
+                </div>
+            </div>
+
+            <!-- 荣誉资质轮播（无查看全部） -->
+            <div class="honor-section">
+                <div class="section-title">荣誉资质</div>
+                <div class="swiper-container">
+                    <div class="swiper-wrapper">
+                        <!-- 证书1 -->
+                        <div class="honor-card">
+                            <div class="honor-image">
+                                <i data-feather="award" width="48" height="48"></i>
+                                <span>全国四好商会</span>
+                            </div>
+                            <div class="honor-label">全国四好商会</div>
+                            <div class="honor-issuer">全国工商联 · 2026</div>
+                        </div>
+                        <!-- 证书2 -->
+                        <div class="honor-card">
+                            <div class="honor-image">
+                                <i data-feather="star" width="48" height="48"></i>
+                                <span>5A级社会组织</span>
+                            </div>
+                            <div class="honor-label">5A级社会组织</div>
+                            <div class="honor-issuer">江苏省民政厅 · 2026</div>
+                        </div>
+                        <!-- 证书3 -->
+                        <div class="honor-card">
+                            <div class="honor-image">
+                                <i data-feather="shield" width="48" height="48"></i>
+                                <span>先进集体</span>
+                            </div>
+                            <div class="honor-label">先进集体</div>
+                            <div class="honor-issuer">南京市工商联 · 2026</div>
+                        </div>
+                        <!-- 证书4 -->
+                        <div class="honor-card">
+                            <div class="honor-image">
+                                <i data-feather="briefcase" width="48" height="48"></i>
+                                <span>青年就业基地</span>
+                            </div>
+                            <div class="honor-label">青年就业基地</div>
+                            <div class="honor-issuer">人社局 · 2026</div>
+                        </div>
+                        <!-- 证书5（额外一张，增加轮播丰富度） -->
+                        <div class="honor-card">
+                            <div class="honor-image">
+                                <i data-feather="heart" width="48" height="48"></i>
+                                <span>公益先锋</span>
+                            </div>
+                            <div class="honor-label">公益先锋</div>
+                            <div class="honor-issuer">江苏省慈善总会 · 2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 通知公告 -->
+            <div class="notice-section">
+                <div class="notice-header">
+                    <div class="section-title" style="margin-bottom:0;">通知公告</div>
+                    <span class="more-link" id="moreNoticesBtn"><i data-feather="chevron-right" width="16"></i>更多</span>
+                </div>
+                <div class="notice-item" data-notice-id="1" data-needs-login="true">
+                    <span class="notice-title">2026青年企业家峰会报名</span>
+                    <span class="notice-date">2026-02-28</span>
+                </div>
+                <div class="notice-item" data-notice-id="2" data-needs-login="true">
+                    <span class="notice-title">第三届理事会扩大会议通知</span>
+                    <span class="notice-date">2026-02-25</span>
+                </div>
+                <div class="notice-item" data-notice-id="3" data-needs-login="true">
+                    <span class="notice-title">“青蓝工程”第一期培训报名</span>
+                    <span class="notice-date">2026-02-20</span>
+                </div>
+                <div class="notice-item" data-notice-id="4" data-needs-login="true">
+                    <span class="notice-title">2026年会费缴纳通知</span>
+                    <span class="notice-date">2026-02-15</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 通讯录 -->
+        <div id="contactPage" class="page">
+            <div class="search-bar" data-needs-login="true"><i data-feather="search"></i> 搜索姓名、公司或职务</div>
+            <div class="type-tabs">
+                <span class="type-tab active" data-contab="leader"><i data-feather="users"></i>领导班子</span>
+                <span class="type-tab" data-contab="member"><i data-feather="user-plus"></i>协会成员</span>
+            </div>
+            <div id="leaderList">
+                <div class="contact-card" data-page="leaderDetail" data-name="张建国" data-role="会长">
+                    <div class="avatar">张</div>
+                    <div class="info"><h4>张建国 <span class="badge">会长</span></h4><p>建工集团 董事长</p></div>
+                    <div class="action-icon"><i data-feather="phone"></i></div>
+                </div>
+                <div class="contact-card" data-page="leaderDetail" data-name="李慧" data-role="副会长">
+                    <div class="avatar">李</div>
+                    <div class="info"><h4>李慧 <span class="badge">副会长</span></h4><p>慧创资本 创始合伙人</p></div>
+                    <div class="action-icon"><i data-feather="phone"></i></div>
+                </div>
+                <div class="contact-card" data-page="leaderDetail" data-name="王启航" data-role="秘书长">
+                    <div class="avatar">王</div>
+                    <div class="info"><h4>王启航 <span class="badge">秘书长</span></h4><p>联合会 专职秘书长</p></div>
+                    <div class="action-icon"><i data-feather="phone"></i></div>
+                </div>
+            </div>
+            <div id="memberList" style="display:none;">
+                <div class="contact-card" data-page="memberDetail" data-name="陈敏" data-role="理事">
+                    <div class="avatar">陈</div>
+                    <div class="info"><h4>陈敏 <span class="badge">理事</span></h4><p>敏行科技 总经理</p></div>
+                    <div class="action-icon"><i data-feather="phone"></i></div>
+                </div>
+                <div class="contact-card" data-page="memberDetail" data-name="赵宇" data-role="会员">
+                    <div class="avatar">赵</div>
+                    <div class="info"><h4>赵宇 <span class="badge">会员</span></h4><p>宇光传媒 CEO</p></div>
+                    <div class="action-icon"><i data-feather="phone"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 青小助 AI界面 -->
+        <div id="aiPage" class="page">
+            <div class="ai-container">
+                <div class="chat-history">
+                    <div class="message-row ai">
+                        <div class="ai-avatar-small">青</div>
+                        <div class="message-bubble">您好，我是青小助，请问有什么可以帮您？</div>
+                    </div>
+                    <div class="message-row user">
+                        <div class="message-bubble">今年会费缴纳截止日期？</div>
+                    </div>
+                    <div class="message-row ai">
+                        <div class="ai-avatar-small">青</div>
+                        <div class="message-bubble">2026年度会费缴纳截止至6月30日，可通过联合会小程序在线支付。</div>
+                    </div>
+                    <div class="quick-reply-container">
+                        <span class="quick-reply-item" data-needs-login="true">📅 近期活动</span>
+                        <span class="quick-reply-item" data-needs-login="true">📋 入会流程</span>
+                        <span class="quick-reply-item" data-needs-login="true">🏢 会员名录</span>
+                        <span class="quick-reply-item" data-needs-login="true">📞 秘书处</span>
+                    </div>
+                </div>
+                <div class="input-area" data-needs-login="true">
+                    <i data-feather="edit-2" width="20" style="color:#6f8faf;"></i>
+                    <input type="text" placeholder="向青小助提问..." disabled>
+                    <i data-feather="send" width="20" style="color:#1e4a6f;"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- 消息提醒页 -->
+        <div id="notificationPage" class="page">
+            <div class="remind-list">
+                <div class="remind-card">
+                    <div class="remind-icon"><i data-feather="eye" width="24"></i></div>
+                    <div class="remind-content">
+                        <div class="remind-title">系统提醒</div>
+                        <div class="remind-desc">陈敏 访问了您的名片</div>
+                        <div class="remind-time"><i data-feather="clock" width="12"></i> 刚刚</div>
+                    </div>
+                </div>
+                <div class="remind-card">
+                    <div class="remind-icon"><i data-feather="eye" width="24"></i></div>
+                    <div class="remind-content">
+                        <div class="remind-title">系统提醒</div>
+                        <div class="remind-desc">赵宇 访问了您的名片</div>
+                        <div class="remind-time"><i data-feather="clock" width="12"></i> 昨天 14:32</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 公告详情页 -->
+        <div id="noticeDetailPage" class="page">
+            <div class="notice-detail-page">
+                <div class="notice-detail-title">2026青年企业家峰会报名</div>
+                <div class="notice-detail-meta">发布日期：2026-02-28</div>
+                <div class="notice-detail-content">
+                    <p>各位会员：</p>
+                    <p>2026青年企业家峰会将于2026年4月15日在南京国际博览中心举行。本次峰会以“数字时代的新机遇”为主题，邀请知名企业家、专家学者共同探讨数字经济时代的企业发展之路。</p>
+                    <p>报名截止日期：2026年3月31日</p>
+                    <p>报名方式：登录小程序“活动报名”板块在线报名</p>
+                    <p>联系人：秘书处 张老师 025-12345678</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 更多公告页 -->
+        <div id="moreNoticesPage" class="page">
+            <div class="more-notices-page">
+                <h2 style="margin-bottom:20px;">全部公告</h2>
+                <div class="notice-item" data-notice-id="1" data-needs-login="true">
+                    <span class="notice-title">2026青年企业家峰会报名</span>
+                    <span class="notice-date">2026-02-28</span>
+                </div>
+                <div class="notice-item" data-notice-id="2" data-needs-login="true">
+                    <span class="notice-title">第三届理事会扩大会议通知</span>
+                    <span class="notice-date">2026-02-25</span>
+                </div>
+                <div class="notice-item" data-notice-id="3" data-needs-login="true">
+                    <span class="notice-title">“青蓝工程”第一期培训报名</span>
+                    <span class="notice-date">2026-02-20</span>
+                </div>
+                <div class="notice-item" data-notice-id="4" data-needs-login="true">
+                    <span class="notice-title">2026年会费缴纳通知</span>
+                    <span class="notice-date">2026-02-15</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 领导班子详情页 -->
+        <div id="leaderDetailPage" class="page">
+            <div class="detail-header">
+                <div class="big-avatar">张</div>
+                <div class="detail-name">张建国</div>
+                <div class="detail-role">会长</div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-row">
+                    <span class="detail-label">性别</span>
+                    <span class="detail-value">男</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">会内职务</span>
+                    <span class="detail-value"><span class="badge" style="font-size:14px;">会长</span></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">联系电话</span>
+                    <span class="detail-value phone-number"><i data-feather="phone"></i>139 5188 2001</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">单位</span>
+                    <span class="detail-value">南京建工集团</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">职务</span>
+                    <span class="detail-value">董事长</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">公司地址</span>
+                    <span class="detail-value">
+                        <i data-feather="map-pin"></i>建邺区江东中路268号
+                    </span>
+                </div>
+            </div>
+
+            <div class="company-intro">
+                <div class="company-intro-title"><i data-feather="briefcase"></i> 公司简介</div>
+                <div class="company-intro-text">
+                    南京建工集团成立于1992年，是一家集建筑施工、房地产开发、建材生产为一体的大型企业集团，具有国家房屋建筑工程施工总承包特级资质。集团现有员工5000余人，年产值超百亿元，承建项目多次获得"鲁班奖"。
+                </div>
+            </div>
+        </div>
+
+        <!-- 协会成员详情页 -->
+        <div id="memberDetailPage" class="page">
+            <div class="detail-header">
+                <div class="big-avatar">陈</div>
+                <div class="detail-name">陈敏</div>
+                <div class="detail-role">理事</div>
+            </div>
+            
+            <div class="detail-section">
+                <div class="detail-row">
+                    <span class="detail-label">性别</span>
+                    <span class="detail-value">女</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">会内职务</span>
+                    <span class="detail-value"><span class="badge" style="font-size:14px;">理事</span></span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">手机</span>
+                    <span class="detail-value phone-number"><i data-feather="smartphone"></i>138 1398 2234</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">单位</span>
+                    <span class="detail-value">敏行科技</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">职务</span>
+                    <span class="detail-value">总经理</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">公司地址</span>
+                    <span class="detail-value">
+                        <i data-feather="map-pin"></i>建邺区新城科技园
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部导航 - 移除"我的"模块 -->
+    <div class="tab-bar" id="tabBar">
+        <div class="tab-item active" data-tab="home"><i data-feather="home"></i><span>首页</span></div>
+        <div class="tab-item" data-tab="contact"><i data-feather="users"></i><span>通讯录</span></div>
+        <div class="tab-item" data-tab="ai"><i data-feather="cpu"></i><span>青小助</span></div>
+    </div>
+
+    <!-- 登录浮层 -->
+    <div id="loginOverlay" class="login-overlay hidden">
+        <div class="login-card">
+            <div class="login-logo"><i data-feather="hexagon" width="48" stroke="white"></i></div>
+            <div class="login-title">手机号一键登录</div>
+            <div class="login-sub">验证会员身份，获取完整服务</div>
+            <div class="phone-login-btn" id="requestPhoneLogin"><i data-feather="smartphone"></i> 手机号一键登录</div>
+            <div class="login-footer">仅限已入会手机号验证使用</div>
+        </div>
+    </div>
+</div>
+<div style="margin-top:20px; color:#23456b;"></div>
+
+<script>
+    feather.replace();
+    (function() {
+        let isLoggedIn = false;
+        let pageStack = ['home'];
+        
+        const pages = {
+            home: document.getElementById('homePage'),
+            contact: document.getElementById('contactPage'),
+            ai: document.getElementById('aiPage'),
+            notification: document.getElementById('notificationPage'),
+            noticeDetail: document.getElementById('noticeDetailPage'),
+            moreNotices: document.getElementById('moreNoticesPage'),
+            leaderDetail: document.getElementById('leaderDetailPage'),
+            memberDetail: document.getElementById('memberDetailPage')
+        };
+        const overlay = document.getElementById('loginOverlay');
+        const backBtn = document.getElementById('backBtn');
+        const pageTitle = document.getElementById('pageTitle');
+        const tabItems = document.querySelectorAll('.tab-item');
+        const bellIcon = document.getElementById('bellIcon');
+
+        let currentPage = 'home';
+        let pendingAction = null;
+        let currentNoticeId = '1';
+
+        function showPage(pageId, memberName = '', memberRole = '', fromHistory = false) {
+            if (!fromHistory && pageId !== currentPage) {
+                pageStack.push(pageId);
+            }
+            
+            Object.values(pages).forEach(p => p?.classList.remove('active'));
+            if (pages[pageId]) pages[pageId].classList.add('active');
+            else pages.home.classList.add('active');
+
+            // 更新标题
+            if (pageId === 'home') pageTitle.innerText = '南京市建邺区青年企业家联合会';
+            else if (pageId === 'contact') pageTitle.innerText = '通讯录';
+            else if (pageId === 'ai') pageTitle.innerText = '青小助';
+            else if (pageId === 'notification') pageTitle.innerText = '系统消息';
+            else if (pageId === 'noticeDetail') pageTitle.innerText = '公告详情';
+            else if (pageId === 'moreNotices') pageTitle.innerText = '全部公告';
+            else if (pageId === 'leaderDetail') pageTitle.innerText = '会长详情';
+            else if (pageId === 'memberDetail') pageTitle.innerText = '成员详情';
+
+            // 更新详情页内容
+            if (pageId === 'leaderDetail' && memberName) {
+                const headerName = document.querySelector('#leaderDetailPage .detail-name');
+                const headerRole = document.querySelector('#leaderDetailPage .detail-role');
+                const bigAvatar = document.querySelector('#leaderDetailPage .big-avatar');
+                if (headerName) headerName.innerText = memberName;
+                if (headerRole) headerRole.innerText = memberRole;
+                if (bigAvatar) bigAvatar.innerText = memberName.charAt(0);
+            }
+            if (pageId === 'memberDetail' && memberName) {
+                const headerName = document.querySelector('#memberDetailPage .detail-name');
+                const headerRole = document.querySelector('#memberDetailPage .detail-role');
+                const bigAvatar = document.querySelector('#memberDetailPage .big-avatar');
+                if (headerName) headerName.innerText = memberName;
+                if (headerRole) headerRole.innerText = memberRole;
+                if (bigAvatar) bigAvatar.innerText = memberName.charAt(0);
+            }
+
+            // 返回按钮控制
+            if (pageId === 'home') {
+                backBtn.style.visibility = 'hidden';
+            } else {
+                backBtn.style.visibility = 'visible';
+            }
+
+            // 底部导航高亮
+            tabItems.forEach(t => t.classList.remove('active'));
+            if (pageId === 'home') document.querySelector('[data-tab="home"]').classList.add('active');
+            if (pageId === 'contact') document.querySelector('[data-tab="contact"]').classList.add('active');
+            if (pageId === 'ai') document.querySelector('[data-tab="ai"]').classList.add('active');
+            
+            currentPage = pageId;
+        }
+
+        function requireLogin(action) {
+            if (!isLoggedIn) {
+                pendingAction = action;
+                overlay.classList.remove('hidden');
+                return true;
+            }
+            return false;
+        }
+
+        function doLogin() {
+            isLoggedIn = true;
+            overlay.classList.add('hidden');
+            if (pendingAction) { 
+                pendingAction(); 
+                pendingAction = null; 
+            }
+        }
+
+        // 公告点击
+        document.querySelectorAll('.notice-item').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const action = () => showPage('noticeDetail');
+                if (requireLogin(action)) return;
+                showPage('noticeDetail');
+            });
+        });
+
+        // 更多公告
+        document.getElementById('moreNoticesBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const action = () => showPage('moreNotices');
+            if (requireLogin(action)) return;
+            showPage('moreNotices');
+        });
+
+        // 通讯录卡片点击
+        document.querySelectorAll('.contact-card').forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const page = card.dataset.page;
+                const name = card.dataset.name || '张建国';
+                const role = card.dataset.role || '会长';
+                const action = () => showPage(page, name, role);
+                if (requireLogin(action)) return;
+                action();
+            });
+        });
+
+        // 搜索栏
+        document.querySelector('.search-bar')?.addEventListener('click', () => requireLogin(() => console.log('搜索功能')));
+
+        // AI快速问答
+        document.querySelectorAll('.quick-reply-item, .input-area').forEach(el => {
+            el.addEventListener('click', () => requireLogin(() => console.log('AI功能')));
+        });
+
+        // 小铃铛
+        bellIcon.parentElement.addEventListener('click', () => {
+            const action = () => showPage('notification');
+            if (requireLogin(action)) return;
+            showPage('notification');
+        });
+
+        // 底部导航
+        tabItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const tab = item.dataset.tab;
+                let target = 'home';
+                if (tab === 'home') target = 'home';
+                else if (tab === 'contact') target = 'contact';
+                else if (tab === 'ai') target = 'ai';
+                
+                if (!isLoggedIn && target !== 'home') {
+                    requireLogin(() => showPage(target));
+                    return;
+                }
+                pageStack = [target];
+                showPage(target);
+            });
+        });
+
+        // 登录按钮
+        document.getElementById('requestPhoneLogin').addEventListener('click', doLogin);
+
+        // 返回按钮
+        backBtn.addEventListener('click', () => {
+            if (pageStack.length > 1) {
+                pageStack.pop();
+                const prevPage = pageStack[pageStack.length - 1];
+                showPage(prevPage, '', '', true);
+            } else {
+                pageStack = ['home'];
+                showPage('home', '', '', true);
+            }
+        });
+
+        // 领导班子/成员切换
+        const lt = document.querySelector('[data-contab="leader"]');
+        const mt = document.querySelector('[data-contab="member"]');
+        if (lt && mt) {
+            lt.addEventListener('click', () => {
+                lt.classList.add('active'); mt.classList.remove('active');
+                document.getElementById('leaderList').style.display = 'block';
+                document.getElementById('memberList').style.display = 'none';
+            });
+            mt.addEventListener('click', () => {
+                mt.classList.add('active'); lt.classList.remove('active');
+                document.getElementById('memberList').style.display = 'block';
+                document.getElementById('leaderList').style.display = 'none';
+            });
+        }
+
+        showPage('home');
+        overlay.classList.add('hidden');
+    })();
+</script>
+</body>
+</html>
